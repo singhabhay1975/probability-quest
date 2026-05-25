@@ -1,0 +1,13 @@
+{
+  // Cloudflare deploy config for a static (assets-only) site.
+  // This tells `wrangler deploy` to serve the built `dist/` folder as
+  // static files, so it no longer tries to auto-configure a framework
+  // (which is what triggered the "update Vite to 6.0.0" error).
+  "name": "probability-quest",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./dist",
+    // Any unknown path serves index.html — correct for this single-page app.
+    "not_found_handling": "single-page-application"
+  }
+}
